@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seleção independente de utensílios de cozinha: panelas, facas, tábuas e preparo com links diretos para lojas parceiras." />
+  <meta name="robots" content="index, follow" />
+  <title>Curadoria Cozinha — Utensílios Selecionados</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5c6570;
+      --accent: #2f5d46;
+      --accent-hover: #234735;
+      --border: #e6e1d8;
+      --warn-bg: #fff8e7;
+      --warn-border: #e8cfa0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .disclosure-bar {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      font-size: 0.85rem;
+      color: #4a3b18;
+      padding: 8px 0;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .hero { padding: 40px 0 20px; }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-box strong { color: var(--accent); }
+
+    .section { padding: 26px 0; }
+    .section h2 { margin: 0 0 16px; font-size: 1.35rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #ece7de;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eaf2ed;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .store-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card h3 { margin: 0; font-size: 1.05rem; }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .btn {
+      margin-top: 8px;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+
+    .btn-draft {
+      background: #5c6570;
+    }
+
+    .btn-draft:hover {
+      background: #464d56;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      Transparência: como participante de programas de afiliados, posso receber comissão por compras qualificadas feitas através dos links desta página.
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">Curadoria Cozinha</a>
+      <nav class="nav" aria-label="Categorias">
+        <a href="#panelas">Panelas</a>
+        <a href="#facas">Facas &amp; Tábuas</a>
+        <a href="#preparo">Preparo &amp; Medição</a>
+        <a href="#sobre">Transparência</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <h1>Utensílios de cozinha que valem o investimento</h1>
+      <p>Guia prático de compra com foco em durabilidade, limpeza e uso diário. Cada item abaixo está mapeado por SKU para receber links de afiliado sem refazer o layout.</p>
+
+      <div class="status-box" role="status" aria-live="polite">
+        <span id="click-log">Modo rascunho ativo: nenhum link externo configurado ainda.</span>
+        <span id="click-count">Cliques de teste: 0</span>
+      </div>
+    </section>
+
+    <section id="panelas" class="section">
+      <h2>Panelas</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Frigideira+28cm" alt="Frigideira Antiaderente 28cm" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-01</span>
+              <span class="store-label" data-store-for="COZ-01">Link pendente</span>
+            </div>
+            <h3>Frigideira Antiaderente 28cm</h3>
+            <p>Boa retenção térmica para selar carnes e ovos sem grudar, com cabo firme para uso diário.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-01" data-sku="COZ-01" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Cacarola+24cm" alt="Caçarola Cerâmica 24cm" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-02</span>
+              <span class="store-label" data-store-for="COZ-02">Link pendente</span>
+            </div>
+            <h3>Caçarola Cerâmica 24cm</h3>
+            <p>Tamanho versátil para arroz, molhos e caldos, fácil de lavar e levar à mesa.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-02" data-sku="COZ-02" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="facas" class="section">
+      <h2>Facas &amp; Tábuas</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Faca+Chef+8" alt="Faca do Chef 8 polegadas" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-03</span>
+              <span class="store-label" data-store-for="COZ-03">Link pendente</span>
+            </div>
+            <h3>Faca do Chef 8"</h3>
+            <p>Lâmina equilibrada para picar legumes, ervas e porções do dia a dia com controle.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-03" data-sku="COZ-03" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Tabua+Madeira" alt="Tábua de Corte em Madeira" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-04</span>
+              <span class="store-label" data-store-for="COZ-04">Link pendente</span>
+            </div>
+            <h3>Tábua de Corte em Madeira</h3>
+            <p>Base estável e espessura que ajuda a preservar o fio das facas por mais tempo.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-04" data-sku="COZ-04" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="preparo" class="section">
+      <h2>Preparo &amp; Medição</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Balanca+Digital" alt="Balança Digital de Cozinha" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-05</span>
+              <span class="store-label" data-store-for="COZ-05">Link pendente</span>
+            </div>
+            <h3>Balança Digital de Cozinha</h3>
+            <p>Precisão em gramas e função tara para receitas, fermentação e controle de porções.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-05" data-sku="COZ-05" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Conjunto+Medidores" alt="Conjunto de Medidores em Inox" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-06</span>
+              <span class="store-label" data-store-for="COZ-06">Link pendente</span>
+            </div>
+            <h3>Conjunto de Medidores em Inox</h3>
+            <p>Xícaras e colheres empilháveis que não deformam e mantêm marcações legíveis.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-06" data-sku="COZ-06" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Escorredor+Inox" alt="Escorredor de Massas em Inox" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-07</span>
+              <span class="store-label" data-store-for="COZ-07">Link pendente</span>
+            </div>
+            <h3>Escorredor de Massas em Inox</h3>
+            <p>Base firme com furos uniformes para escorrer massas e vegetais sem tombar na pia.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-07" data-sku="COZ-07" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://placehold.co/600x400/eaf2ed/2f5d46?text=Espatula+Silicone" alt="Espátula de Silicone Monobloco" loading="lazy" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">COZ-08</span>
+              <span class="store-label" data-store-for="COZ-08">Link pendente</span>
+            </div>
+            <h3>Espátula de Silicone Monobloco</h3>
+            <p>Sem emendas que acumulam resíduo, resistente ao calor e segura para antiaderentes.</p>
+            <a class="btn btn-draft affiliate-link" href="#COZ-08" data-sku="COZ-08" target="_blank" rel="nofollow sponsored noopener">Link em breve</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sobre" class="footer">
+    <div class="container footer-grid">
+      <p><strong>Aviso de afiliado:</strong> links marcados como <code>sponsored</code> podem gerar comissão sem acréscimo ao comprador.</p>
+      <p>Curadoria Cozinha — versão inicial para validação de catálogo.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="container"><p>Ative o JavaScript para registrar cliques de teste e carregar links dinâmicos.</p></div>
+  </noscript>
+
+  <script>
+    // Prioridade de programas por SKU: preencha o primeiro que estiver aprovado.
+    const CATALOG_LINKS = {
+      "COZ-01": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-02": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-03": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-04": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-05": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-06": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-07": { amazon: "", mercadolivre: "", shopee: "" },
+      "COZ-08": { amazon: "", mercadolivre: "", shopee: "" }
+    };
+
+    const STORAGE_KEY = "curadoria_cozinha_clicks_v1";
+    const logEl = document.getElementById("click-log");
+    const countEl = document.getElementById("click-count");
+
+    function loadClicks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveClicks(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {
+        // Ignora bloqueio de armazenamento em modo restrito.
+      }
+    }
+
+    function resolveOffer(sku) {
+      const entry = CATALOG_LINKS[sku] || {};
+      if (entry.amazon) return { url: entry.amazon, label: "Amazon" };
+      if (entry.mercadolivre) return { url: entry.mercadolivre, label: "Mercado Livre" };
+      if (entry.shopee) return { url: entry.shopee, label: "Shopee" };
+      return null;
+    }
+
+    const clicks = loadClicks();
+    const totalSaved = Object.values(clicks).reduce((acc, n) => acc + Number(n || 0), 0);
+    countEl.textContent = `Cliques de teste: ${totalSaved}`;
+
+    document.querySelectorAll(".affiliate-link").forEach((link) => {
+      const sku = link.dataset.sku;
+      const offer = resolveOffer(sku);
+      const storeLabel = document.querySelector(`[data-store-for="${sku}"]`);
+
+      if (offer) {
+        link.href = offer.url;
+        link.textContent = `Ver na ${offer.label}`;
+        link.classList.remove("btn-draft");
+        if (storeLabel) storeLabel.textContent = `Parceiro: ${offer.label}`;
+      }
+
+      link.addEventListener("click", (event) => {
+        clicks[sku] = Number(clicks[sku] || 0) + 1;
+        saveClicks(clicks);
+        const total = Object.values(clicks).reduce((acc, n) => acc + Number(n || 0), 0);
+        countEl.textContent = `Cliques de teste: ${total}`;
+
+        if (!offer) {
+          event.preventDefault();
+          logEl.innerHTML = `Rascunho: clique #${clicks[sku]} em <strong>${sku}</strong>. Preencha <code>CATALOG_LINKS["${sku}"]</code> quando tiver o link.`;
+        } else {
+          logEl.innerHTML = `Abrindo <strong>${sku}</strong> via <strong>${offer.label}</strong> (clique #${clicks[sku]}).`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
