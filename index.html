@@ -228,16 +228,15 @@
   </noscript>
 
   <script>
-    // Prioridade de programas por SKU: preencha o primeiro que estiver aprovado.
     const CATALOG_LINKS = {
-      "COZ-01": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-02": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-03": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-04": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-05": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-06": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-07": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" },
-      "COZ-08": { amazon: "https://link.amazon/...", mercadolivre: "", shopee: "" }
+      "COZ-01": { amazon: "https://link.amazon/B08HET1Zy", mercadolivre: "", shopee: "" },
+      "COZ-02": { amazon: "https://link.amazon/B0cvm9Ejw", mercadolivre: "", shopee: "" },
+      "COZ-03": { amazon: "https://link.amazon/B04aRsZ22", mercadolivre: "", shopee: "" },
+      "COZ-04": { amazon: "https://link.amazon/B0fVZajQH", mercadolivre: "", shopee: "" },
+      "COZ-05": { amazon: "https://link.amazon/A06f67dOA", mercadolivre: "", shopee: "" },
+      "COZ-06": { amazon: "https://link.amazon/B0aiAtb3V", mercadolivre: "", shopee: "" },
+      "COZ-07": { amazon: "https://link.amazon/B05bmeyB6", mercadolivre: "", shopee: "" },
+      "COZ-08": { amazon: "https://link.amazon/B0g5nC61N", mercadolivre: "", shopee: "" }
     };
 
     const STORAGE_KEY = "curadoria_cozinha_clicks_v1";
@@ -255,9 +254,7 @@
     function saveClicks(data) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch {
-        // Ignora bloqueio de armazenamento em modo restrito.
-      }
+      } catch {}
     }
 
     function resolveOffer(sku) {
